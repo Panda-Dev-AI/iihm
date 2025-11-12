@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Mobile-Optimized Chatbot Widget</title>
+
+  <!-- External CSS -->
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    background-image: url('background.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+</style>
+</head>
+<body>
+    <div class="chatbot-widget" id="chatbotWidget">
+        <!-- New Chat Button -->
+        <button class="chat-btn chat-btn-2" id="chatbotIcon">
+            <svg class="chat-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M9 15C8.44771 15 8 15.4477 8 16C8 16.5523 8.44771 17 9 17C9.55229 17 10 16.5523 10 16C10 15.4477 9.55229 15 9 15Z" fill="#0F0F0F"/>
+                <path d="M14 16C14 15.4477 14.4477 15 15 15C15.5523 15 16 15.4477 16 16C16 16.5523 15.5523 17 15 17C14.4477 17 14 16.5523 14 16Z" fill="#0F0F0F"/>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M12 1C10.8954 1 10 1.89543 10 3C10 3.74028 10.4022 4.38663 11 4.73244V7H6C4.34315 7 3 8.34315 3 10V20C3 21.6569 4.34315 23 6 23H18C19.6569 23 21 21.6569 21 20V10C21 8.34315 19.6569 7 18 7H13V4.73244C13.5978 4.38663 14 3.74028 14 3C14 1.89543 13.1046 1 12 1ZM5 10C5 9.44772 5.44772 9 6 9H7.38197L8.82918 11.8944C9.16796 12.572 9.86049 13 10.618 13H13.382C14.1395 13 14.832 12.572 15.1708 11.8944L16.618 9H18C18.5523 9 19 9.44772 19 10V20C19 20.5523 18.5523 21 18 21H6C5.44772 21 5 20.5523 5 20V10ZM13.382 11L14.382 9H9.61803L10.618 11H13.382Z" fill="#0F0F0F"/>
+                <path d="M1 14C0.447715 14 0 14.4477 0 15V17C0 17.5523 0.447715 18 1 18C1.55228 18 2 17.5523 2 17V15C2 14.4477 1.55228 14 1 14Z" fill="#0F0F0F"/>
+                <path d="M22 15C22 14.4477 22.4477 14 23 14C23.5523 14 24 14.4477 24 15V17C24 17.5523 23.5523 18 23 18C22.4477 18 22 17.5523 22 17V15Z" fill="#0F0F0F"/>
+            </svg>
+            Need Help? 
+        </button>
+        <!-- Chat Container -->
+        <div class="chatbot-widget__container" id="chatbotContainer">
+            <!-- Chat Header -->
+            <div class="chatbot-widget__header">
+                <div class="chatbot-widget__header-info">
+                    <a href="https://www.acufore.com/" target="_blank" rel="noopener noreferrer">
+                        <img src="iihm logo.png" alt="IIHM header Image" class="chatbot-widget__header-icon-img">
+                    </a>
+                    <div class="chatbot-widget__header-text">
+                        <h2>IIHM Chatbot</h2>
+                    </div>
+                </div>
+                <div class="chatbot-widget__controls">
+                    <button class="chatbot-widget__control-btn" id="minimizeBtn" title="Minimize">
+                        <svg class="chatbot-widget__control-icon" viewBox="0 0 24 24">
+                            <path d="M19 13H5v-2h14v2z"/>
+                        </svg>
+                    </button>
+                    <button class="chatbot-widget__control-btn" id="closeBtn" title="Close" style="display: none;">
+                    <svg class="chatbot-widget__control-icon" viewBox="0 0 24 24">
+                        <path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/>
+                    </svg>
+                </button>
+                </div>
+            </div>
+            <!-- Chat Messages -->
+            <div class="chatbot-widget__messages" id="chatbotMessages" style="display: none; flex: 1; overflow-y: auto;">
+                <!-- Welcome Header -->
+                <div class="chatbot-widget__welcome">
+                    <div class="chatbot-widget__welcome-header">
+                        AI CHAT ASSISTANT
+                    </div>
+                    <div class="chatbot-widget__welcome-subtext">
+                       Please verify important information with our experts.
+                    </div>
+                </div>
+            </div>
+            <!-- Typing Indicator -->
+            <div class="chatbot-widget__typing" id="chatbotTyping">
+                <div class="chatbot-widget__avatar chatbot-widget__avatar--bot" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" class="chatbot-widget__avatar-icon" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2a1 1 0 0 1 1 1v1.06a7.002 7.002 0 0 1 5 6.74V14a3 3 0 0 0 3 3v2h-2a3 3 0 0 1-3-3v-2H8v2a3 3 0 0 1-3 3H3v-2a3 3 0 0 0 3-3V10.8a7.002 7.002 0 0 1 5-6.74V3a1 1 0 0 1 1-1Zm-3 8a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z" fill="#20c997"/>
+                    </svg>
+                </div>
+                <div class="chatbot-widget__typing-content">
+                    <div class="chatbot-widget__typing-dots">
+                        <div class="chatbot-widget__typing-dot"></div>
+                        <div class="chatbot-widget__typing-dot"></div>
+                        <div class="chatbot-widget__typing-dot"></div>
+                    </div>
+                </div>
+            </div>
+            <!-- Input Area -->
+            <div class="chatbot-widget__input-area" id="chatbotInputArea" style="display: none;">
+                <div class="chatbot-widget__input-group">
+                    <textarea class="chatbot-widget__input" id="chatbotInput" placeholder="Type your message..." rows="1" maxlength="1000"></textarea>
+                    <button class="chatbot-widget__send-btn" id="chatbotSend">
+                        <svg class="chatbot-widget__send-icon" viewBox="0 0 24 24">
+                            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <!-- Confirmation Modal -->
+            <div class="chatbot-widget__modal-overlay" id="confirmModal">
+                <div class="chatbot-widget__modal">
+                    <div class="chatbot-widget__modal-icon">
+                        <span>⚠️</span>
+                    </div>
+                    <div class="chatbot-widget__modal-title">
+                        Close Chat?
+                    </div>
+                    <div class="chatbot-widget__modal-message">
+                        Closing the chat will erase all messages. Do you want to continue?
+                    </div>
+                    <div class="chatbot-widget__modal-buttons">
+                        <button class="chatbot-widget__modal-btn chatbot-widget__modal-btn--cancel" id="modalCancel">
+                            Cancel
+                        </button>
+                        <button class="chatbot-widget__modal-btn chatbot-widget__modal-btn--confirm" id="modalConfirm">
+                            Confirm
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <!-- Chat Intro Overlay
+    <div id="chatOverlay" class="chat-intro-overlay">
+        <div class="chat-intro-content">
+            <div class="chat-intro-message">
+                💬 Need support?  
+                <br>
+                Click the yellow chat icon below to get help anytime!
+            </div>
+            <button id="chatOverlayBtn" class="chat-intro-btn">Got it</button>
+        </div>
+        <div class="chat-intro-arrow"></div>
+    </div>  -->
+    <script src="script.js"></script>
+</body>
+</html>
